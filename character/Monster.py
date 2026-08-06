@@ -7,7 +7,8 @@ class Goblin(character):
             60,
             15,
             15,
-            40
+            40,
+            10
         )
         self._exp = 30
         self._gold = 100
@@ -24,7 +25,8 @@ class Wolf(character):
             50,
             20,
             12,
-            60
+            60,
+            15
         )
         self._exp = 35
         self._gold = 70
@@ -41,7 +43,8 @@ class Skeleton(character):
             80,
             18,
             20,
-            35
+            35,
+            20
         )
         self._exp = 40
         self._gold = 80

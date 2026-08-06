@@ -1,10 +1,11 @@
 class weapon:
-    def __init__(self, name, hp_bonus, attack_bonus, defense_bonus, speed_bonus, rare, effects = None):
+    def __init__(self, name, hp_bonus, attack_bonus, defense_bonus, speed_bonus, crit, rare, effects = None):
         self._name = name
         self._hp_bonus = hp_bonus
         self._attack_bonus = attack_bonus
         self._defense_bonus = defense_bonus
         self._speed_bonus = speed_bonus
+        self._crit_bonus = crit 
         self._rare = rare
         self._effects = effects
     RARE = {
@@ -31,7 +32,7 @@ class weapon:
         if self._effects:
             print("✨ Effects:")
             for effect in self._effects:
-                print(f"   • {effect._Name}")
+                print(f"   • {effect.show_info()}")
         else:
             print("✨ Effects: None")
         

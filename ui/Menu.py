@@ -73,6 +73,8 @@ def show_inter_gacha():
     for item in WEAPONS:
         print("━" * 50)
         item.show_info_chitiet()
+
+
 def Thong_bao_len_lv(LV):
     print()
     print("🌟══════════════════════════════════════🌟")
@@ -185,8 +187,10 @@ def Menu_normal_battle(Player, Monster):
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 
     print("[1] ⚔️ Attack")
-    print("[2] ✨ Skill")
-    print("[3] 🏃 Run")
+    print("[2] 🛡️ Defense")
+    print("[3] ✨ Skill")
+    print("[4] 📦 Item")
+    print("[5] 🏃 Run")
 
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 
@@ -211,3 +215,17 @@ def Thong_Bao_VICTORY(exp, gold):
     print(f"⭐ EXP  +{exp}")
     print(f"💰 GOLD +{gold}")
     print("🏆══════════════════════════════🏆")
+
+def Thong_Bao_GAME_OVER():
+    print()
+    print("╔══════════════════════════════════════╗")
+    print("║                                      ║")
+    print("║             💀 GAME OVER 💀           ║")
+    print("║                                      ║")
+    print("║      Anh hùng đã gục ngã...          ║")
+    print("║                                      ║")
+    print("╚══════════════════════════════════════╝")
+    print()
+    print("⚰️  Bạn đã thất bại trong cuộc phiêu lưu.")
+    print("💡 Hãy mạnh hơn và quay trở lại!")
+    print("=" * 40)

@@ -2,6 +2,7 @@ from character.Roles import *
 from ui.Menu import *
 from Gacha import*
 from character.Monster import *
+from Battle import Battle
 class Game:
     ROLES = [Archer(), Mage(), Knight()]
     def run(self):
@@ -59,29 +60,8 @@ class Game:
         MONS = [Goblin(),Wolf(), Skeleton()]
         MT = random.randint(0, 2)
         Monster = MONS[MT]
-        while True:
-            chon = Menu_normal_battle(Player, Monster)
-            match chon:
-                case 1:
-                    PXM = Monster.HP_DOWN(Player._AT)
-                    MXP = Player.HP_DOWN(Monster._AT)
-                    Thong_bao_battle(Player, Monster,MXP,PXM)
-                case 2:
-                    pass
-                case _:
-                    Player.HP_DOWN(Monster._AT)
-                    break
-            if Monster._HP <= 0:
-                Thong_Bao_VICTORY(Monster._exp, Monster._gold)
-                len_LV = Player.gain_exp(Monster._exp)
-                if len_LV == 1:
-                    Thong_bao_len_lv(Player._level)
-                Player.gain_gold(Monster._gold)
-                self.roi_VP(Player)
-                break
-            if Player._HP <= 0:
-                print("GAME OVER")
-                break
+        Chien_Dau = Battle(Player, Monster)
+        Chien_Dau.run() 
     def boss_battle(self, Player):
         pass
     def gacha(self, Player):

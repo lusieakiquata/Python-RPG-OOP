@@ -1,14 +1,14 @@
 from .character import character
 from weapon.weapon import weapon
 class Player(character):
-    inventory = []
     def __init__(self, Name, hp, MaxHP, attack, defense, speed, crit ):
         super().__init__(Name, hp, MaxHP, attack, defense, speed, crit )
+        self.inventory = []
         self._exp = 0
         self._level = 1
         self._gold = 1000
         self._skill = []
-        self._weapon = weapon("tay dam", 0 , 0 ,0, 0 , 0 , 1)
+        self._weapon = weapon("0000","tay dam", 0 , 0 ,0, 0 , 0 , 1)
     def gain_exp(self, EXP):
         self._exp += EXP
         if self._exp >= 100:
@@ -32,7 +32,7 @@ class Player(character):
         self._SPD -= weaponold._speed_bonus
         self._crit -= weaponold._crit_bonus
         self.inventory.append(weaponold)
-        self._weapon = weapon( "None", 0 , 0 ,0, 0,0, 0)
+        self._weapon = weapon("1111", "None", 0 , 0 ,0, 0, 0, 0)
 
     def equip_weapon(self,weapon):
         self.remove_weapon(self._weapon)

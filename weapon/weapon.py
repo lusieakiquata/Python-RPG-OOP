@@ -1,5 +1,6 @@
 class weapon:
-    def __init__(self, name, hp_bonus, attack_bonus, defense_bonus, speed_bonus, crit, rare, effects = None):
+    def __init__(self, ID, name, hp_bonus, attack_bonus, defense_bonus, speed_bonus, crit, rare, effects = None):
+        self._ID = ID
         self._name = name
         self._hp_bonus = hp_bonus
         self._attack_bonus = attack_bonus

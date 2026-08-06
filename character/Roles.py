@@ -11,11 +11,12 @@ class Archer(Player):
             speed = 20,
             crit = 30
         )
+        self.inventory = [weapon("2222","Hunter Bow 🏹", 10, 15, 5, 10, 0, 1)]
     def show_info(self):
         print(f"🏹  {self._Name} 🏹")
         super().show_info()
         self.inventory[0].show_info()
-    inventory = [weapon("Hunter Bow 🏹", 10, 15, 5, 10, 0, 1)]
+    
 class Mage(Player):
     def __init__(self):
         super().__init__(
@@ -27,11 +28,12 @@ class Mage(Player):
             speed = 15,
             crit = 15
         )
+        self.inventory = [weapon("3333","Apprentice Staff 🪄", 15, 12, 5, 5, 0, 1)]
     def show_info(self):
             print(f"🪄  {self._Name} 🪄")
             super().show_info()
             self.inventory[0].show_info()
-    inventory = [weapon("Apprentice Staff 🪄", 15, 12, 5, 5, 0, 1)]
+    
 class Knight(Player):
     def __init__(self):
         super().__init__(
@@ -43,8 +45,9 @@ class Knight(Player):
             speed = 10,
             crit = 10
         )
+        self.inventory = [weapon("4444","Iron Sword 🗡️", 0, 15, 5, 0, 0, 1)]
     def show_info(self):
             print(f"🗡️  {self._Name} 🗡️")
             super().show_info()
             self.inventory[0].show_info()
-    inventory = [weapon("Iron Sword 🗡️", 0, 15, 5, 0, 0, 1)]
+    

@@ -23,17 +23,17 @@ class Battle:
 
 
     # action =================================================
-    def Can_Action(self, player):
-        if self._Player._EF["Freeze"]:
+    def Can_Action(self, Player):
+        if Player._EF["Freeze"]:
             print(f"❄ {self._Player._Name} bị đóng băng!")
             return False
-        if self._Player._EF["Stun"]:
+        if Player._EF["Stun"]:
             print(f"💫 {self._._Name} bị choáng!")
             return False
-        if self._Player._EF["Sleep"]:
+        if  Player._EF["Sleep"]:
             print(f"😴 {self._Player._Name} đang ngủ...")
             return False
-        if self._Player._EF["Fear"]:
+        if Player._EF["Fear"]:
             print(f"😨 {self._Player._Name} hoảng sợ!")
             return False
         return True
@@ -79,7 +79,7 @@ class Battle:
         # ==========================
         # Blind (30% miss)
         # ==========================
-        if Player._EF["blind"]:
+        if Player._EF["Blind"]:
             if random.randint(1, 100) <= 30:
                 print(f"💨 {Player._Name} đánh trượt!")
                 return
@@ -101,7 +101,7 @@ class Battle:
         # ==========================
         # Life Steal
         # ==========================
-        if Player._EF["lifesteal"]:
+        if Player._EF["Lifesteal"]:
             heal = int(damage * 0.2)
             Player.HP_UP(heal)
             print(f"❤️ Hút {heal} HP!")
@@ -109,7 +109,7 @@ class Battle:
         # ==========================
         # Reflect 30% toàn bộ sát thương
         # ==========================
-        if Monster._EF["reflect"]:
+        if Monster._EF["Reflect"]:
             if random.randint(1, 100) <= 30:
                 reflect = int(damage)
                 Player.HP_DOWN(reflect)
@@ -118,14 +118,14 @@ class Battle:
         # ==========================
         # Thorns
         # ==========================
-        if Monster._EF["thorns"]:
+        if Monster._EF["Thorns"]:
             thorn = int(Player._AT_temp * 0.2)
             Player.HP_DOWN(thorn)
             print(f"🌵 Gai phản {thorn} sát thương!")
         # ==========================
         # Double Attack
         # ==========================
-        if Player._EF["double_attack"]:
+        if Player._EF["Double_attack"]:
             print("⚡ Đánh thêm một lần!")
             damage = max(1, Player._AT_temp - Monster._DF_temp * (2/3))
             if random.randint(1, 100) <= Player._crit_temp:
@@ -167,16 +167,16 @@ class Battle:
             Player._DF_temp = Player._DF
             Player._SPD_temp = Player._SPD
             Player._EF = {
-                    "freeze": False,
-                    "stun": False,
-                    "silence": False,
-                    "sleep": False,
-                    "blind": False,
-                    "fear": False,
-                    "reflect": False,
-                    "thorns": False,
-                    "lifesteal": False,
-                    "double_attack": False
+                    "Freeze": False,
+                    "Stun": False,
+                    "Silence": False,
+                    "Sleep": False,
+                    "Blind": False,
+                    "Fear": False,
+                    "Reflect": False,
+                    "Thorns": False,
+                    "Lifesteal": False,
+                    "Double_attack": False
                     }
         RES_PLayer(self._Player); RES_PLayer(self._Monster)
     def Run_effect(self,phase):

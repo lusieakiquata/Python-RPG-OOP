@@ -1,0 +1,17 @@
+{
+    "Name": "Cung Thu",
+    "Level": 1,
+    "EXP": 0,
+    "Gold": 1000,
+    "HP": 85,
+    "MaxHP": 85,
+    "AT": 24,
+    "DF": 10,
+    "SPD": 20,
+    "Crit": 30,
+    "Weapon": "0000",
+    "Inventory": [
+        "2222"
+    ],
+    "Skills": []
+}

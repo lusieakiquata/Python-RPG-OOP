@@ -1,5 +1,6 @@
 from character.Roles import *
 from Gacha import *
+from Save.SaveManager import SaveManager
 
 def start():
     print("╔══════════════════════════════════════════════╗")
@@ -39,8 +40,8 @@ def HD_Game():
     print("║ [2] 👹 Đánh Boss                             ║")
     print("║ [3] 🎲 Gacha                                 ║")
     print("║ [4] 🛒 Cửa hàng                              ║")
-    print("║ [5] 🎒 Túi đồ                                ║")
-    print("║ [6] 🗡️ Vũ khí                                 ║")
+    print("║ [5] 🗡️ Vũ khí                                 ║")
+    print("║ [6] 🎒 Túi đồ                                ║")
     print("║ [7] ✨ Kỹ năng                               ║")
     print("║ [8] 👤 Thông tin nhân vật                    ║")
     print("║ [9] 💾 Lưu game                              ║")
@@ -177,12 +178,12 @@ def Menu_normal_battle(Player, Monster):
     print("╚══════════════════════════════════════════════╝")
 
     print(f"🧙 {Player._Name}")
-    print(f"❤️ HP : {Player._HP}/{Player._MaxHP}")
+    print(f"❤️ HP : {int(Player._HP)}/{Player._MaxHP}")
 
     print()
 
     print(f"👹 {Monster._Name}")
-    print(f"❤️ HP : {Monster._HP}/{Monster._MaxHP}")
+    print(f"❤️ HP : {int(Monster._HP)}/{Monster._MaxHP}")
 
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 
@@ -229,3 +230,32 @@ def Thong_Bao_GAME_OVER():
     print("⚰️  Bạn đã thất bại trong cuộc phiêu lưu.")
     print("💡 Hãy mạnh hơn và quay trở lại!")
     print("=" * 40)
+def Menu_Save_game():
+    print("=" * 50)
+    print("              💾 SAVE GAME")
+    print("=" * 50)
+
+    for i in range(1, 4):
+
+        info = SaveManager.slot_info(i)
+
+        if info:
+            print(f"[{i}] Slot {i}   ✅ {info['Name']}  LV.{info['Level']}")
+        else:
+            print(f"[{i}] Slot {i}   ❌ Trống")
+    return int(input("👉 Chọn: "))
+
+def Menu_Load_game():
+    print("=" * 50)
+    print("              💾✅ LOAD GAME ✅")
+    print("=" * 50)
+
+    for i in range(1, 4):
+
+        info = SaveManager.slot_info(i)
+
+        if info:
+            print(f"[{i}] Slot {i}   ✅ {info['Name']}  LV.{info['Level']}")
+        else:
+            print(f"[{i}] Slot {i}   ❌ Trống")
+    return int(input("👉 Chọn: "))

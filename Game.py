@@ -3,8 +3,10 @@ from ui.Menu import *
 from Gacha import*
 from character.Monster import *
 from Battle import Battle
+from Save.SaveManager import *
 class Game:
     ROLES = [Archer(), Mage(), Knight()]
+    Player = Archer()
     def run(self):
         chon = start()
         match chon :
@@ -20,10 +22,12 @@ class Game:
                 exit()
     def new_game(self):
         chon = chose_char()
-        Player = self.ROLES[chon - 1]
-        self.Loop_game(Player)
+        self.Player = self.ROLES[chon - 1]
+        self.Loop_game(self.Player)
     def load_game(self):
-        pass
+        chon = Menu_Load_game()
+        SaveManager.load(self.Player, chon)
+        self.Loop_game(self.Player)
     def thong_tin(self):
         pass
     def setting(self):
@@ -99,3 +103,9 @@ class Game:
                     Player.inventory.pop(min(len(Player.inventory),chon) - 1)
                 case 2:
                     pass
+    def save_game(self,Player):
+        chon = Menu_Save_game()
+        print(f"save vao slot [{chon}]")
+        print("[1] ✅ Luu")
+        print("[2] ❌ Hủy")
+        SaveManager.save(Player , chon )

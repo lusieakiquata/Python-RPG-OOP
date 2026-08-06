@@ -1,6 +1,4 @@
 class character:
-    Buff = []
-    Skill= []
     def __init__(self,Name, hp, MaxHP, attack, defense, speed, crit):
         self._Name = Name
         self._HP = hp
@@ -14,6 +12,8 @@ class character:
         self._AT_temp = None
         self._DF_temp = None
         self._SPD_temp = None
+        self.Buff = []
+        self.Skill= []
 
         self._EF = {
         "Freeze": False,

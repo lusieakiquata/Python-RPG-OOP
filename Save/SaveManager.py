@@ -1,0 +1,160 @@
+import json
+import os
+
+from data.data_weapon.data_vukhi import WEAPON_DICT
+from character.character import *
+from weapon.weapon import weapon 
+
+
+class SaveManager:
+
+    SAVE_PATH = os.path.dirname(os.path.abspath(__file__))
+
+    @staticmethod
+    def save(Player, slot = 1):
+
+        os.makedirs(SaveManager.SAVE_PATH, exist_ok=True)
+
+        data = {
+
+            "Name": Player._Name,
+
+            "Level": Player._level,
+            "EXP": Player._exp,
+            "Gold": Player._gold,
+
+            "HP": Player._HP,
+            "MaxHP": Player._MaxHP,
+
+            "AT": Player._AT,
+            "DF": Player._DF,
+            "SPD": Player._SPD,
+            "Crit": Player._crit,
+
+            "Weapon": Player._weapon._ID if Player._weapon else None,
+
+            "Inventory": [
+                item._ID
+                for item in Player.inventory
+            ],
+
+            "Skills": [
+                skill._Name
+                for skill in Player._skill
+            ]
+        }
+
+        filename = os.path.join(
+            SaveManager.SAVE_PATH,
+            f"save{slot}.json"
+        )
+
+        with open(filename, "w", encoding="utf8") as f:
+            json.dump(
+                data,
+                f,
+                indent=4,
+                ensure_ascii=False
+            )
+
+        print(f"💾 Save Slot {slot} thành công!")
+
+    @staticmethod
+    def load(Player, slot=1):
+
+        filename = os.path.join(
+            SaveManager.SAVE_PATH,
+            f"save{slot}.json"
+        )
+
+        if not os.path.exists(filename):
+            print("❌ Save không tồn tại!")
+            return False
+
+        with open(filename, "r", encoding="utf8") as f:
+            data = json.load(f)
+
+        Player._Name = data["Name"]
+
+        Player._level = data["Level"]
+        Player._exp = data["EXP"]
+        Player._gold = data["Gold"]
+
+        Player._HP = data["HP"]
+        Player._MaxHP = data["MaxHP"]
+
+        Player._AT = data["AT"]
+        Player._DF = data["DF"]
+        Player._SPD = data["SPD"]
+        Player._crit = data["Crit"]
+
+        Player.inventory = []
+
+        for item_id in data["Inventory"]:
+
+            if item_id in WEAPON_DICT:
+                Player.inventory.append(
+                    WEAPON_DICT[item_id]
+                )
+
+        Player._weapon = None
+
+        weapon_id = data["Weapon"]
+
+        if weapon_id in WEAPON_DICT:
+            Player._weapon = WEAPON_DICT[weapon_id]
+
+        print(f"📂 Load Slot {slot} thành công!")
+
+        return True
+
+    @staticmethod
+    def delete(slot=1):
+
+        filename = os.path.join(
+            SaveManager.SAVE_PATH,
+            f"save{slot}.json"
+        )
+
+        if os.path.exists(filename):
+
+            os.remove(filename)
+
+            print(f"🗑 Đã xoá Slot {slot}")
+
+        else:
+
+            print("❌ Slot không tồn tại")
+
+    @staticmethod
+    def have_save(slot=1):
+
+        filename = os.path.join(
+            SaveManager.SAVE_PATH,
+            f"save{slot}.json"
+        )
+
+        return os.path.exists(filename)
+
+    @staticmethod
+    def auto_save(Player):
+
+        SaveManager.save(Player, 0)
+    @staticmethod
+    def slot_info(slot):
+
+        filename = os.path.join(
+            SaveManager.SAVE_PATH,
+            f"save{slot}.json"
+        )
+
+        if not os.path.exists(filename):
+            return None
+
+        with open(filename, "r", encoding="utf8") as f:
+            data = json.load(f)
+
+        return {
+            "Name": data["Name"],
+            "Level": data["Level"]
+        }

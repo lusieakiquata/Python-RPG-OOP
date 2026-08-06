@@ -1,0 +1,52 @@
+from .character import character
+from weapon.weapon import weapon
+class Player(character):
+    inventory = []
+    def __init__(self, Name, hp, MaxHP, attack, defense, speed):
+        super().__init__(Name, hp, MaxHP, attack, defense, speed)
+        self._exp = 0
+        self._level = 1
+        self._gold = 1000
+        self._skill = []
+        self._weapon = weapon("tay dam", 0 , 0 ,0, 0 , 1)
+    def gain_exp(self, EXP):
+        self._exp += EXP
+        if self._exp >= 100:
+            self.Level_up()
+            return 1
+        return 0
+    def gain_gold(self, gold):
+        self._gold += gold
+    def Level_up(self):
+        self._level += 1
+        self._exp = 0
+        self._HP += 10
+        self._MaxHP += 10
+        self._AT += 10
+        self._DF += 5
+        self._SPD += 7
+    def remove_weapon(self,weaponold):
+        self._MaxHP -= weaponold._hp_bonus
+        self._AT -= weaponold._attack_bonus
+        self._DF -= weaponold._defense_bonus
+        self._SPD -= weaponold._speed_bonus
+        self.inventory.append(weaponold)
+        self._weapon = weapon("None", 0 , 0 ,0, 0 , 0)
+
+    def equip_weapon(self,weapon):
+        self.remove_weapon(self._weapon)
+        self._MaxHP += weapon._hp_bonus
+        self._AT += weapon._attack_bonus
+        self._DF += weapon._defense_bonus
+        self._SPD += weapon._speed_bonus
+        self._weapon = weapon
+    
+    def learn_skill(self, skill):
+        self._skill.append(skill)
+    def show_skill(self):
+        pass
+    def show_info(self):
+        print(f"❤️  HP   : {self._MaxHP}")
+        print(f"⚔️  ATK  : {self._AT}")
+        print(f"🛡️  DEF  : {self._DF}")
+        print(f"⚡ SPD  : {self._SPD}")

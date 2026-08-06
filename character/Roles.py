@@ -1,0 +1,47 @@
+from .Player import Player
+from weapon.weapon import weapon
+class Archer(Player):
+    def __init__(self):
+        super().__init__(
+            Name = "Cung Thu",
+            hp = 85,
+            MaxHP = 85,
+            attack = 24,
+            defense = 10,
+            speed = 20
+        )
+    def show_info(self):
+        print(f"🏹  {self._Name} 🏹")
+        super().show_info()
+        self.inventory[0].show_info()
+    inventory = [weapon("Hunter Bow 🏹", 10, 15, 5, 10, 1)]
+class Mage(Player):
+    def __init__(self):
+        super().__init__(
+            Name = "Phap Su",
+            hp = 75,
+            MaxHP = 75,
+            attack = 28,
+            defense = 8,
+            speed = 15
+        )
+    def show_info(self):
+            print(f"🪄  {self._Name} 🪄")
+            super().show_info()
+            self.inventory[0].show_info()
+    inventory = [weapon("Apprentice Staff 🪄", 15, 12, 5, 5, 1)]
+class Knight(Player):
+    def __init__(self):
+        super().__init__(
+            Name = "Kiem si",
+            hp = 100,
+            MaxHP = 100,
+            attack = 22,
+            defense = 15,
+            speed = 10
+        )
+    def show_info(self):
+            print(f"🗡️  {self._Name} 🗡️")
+            super().show_info()
+            self.inventory[0].show_info()
+    inventory = [weapon("Iron Sword 🗡️", 0, 15, 5, 0, 1)]

@@ -1,7 +1,9 @@
 from character.Monster import *
 from character.Roles import *
+from weapon.weapon import *
 from ui.Menu import *
 from Gacha import*
+import copy
 
 class Battle:
     def __init__(self, Player, Monster):
@@ -11,15 +13,31 @@ class Battle:
     def run(self):
         while self._Player._HP >0 and self._Monster._HP >0:
             self.reset()
+            self.run_passive()
             self.start_turn()
             self.action()
             self.end_turn()
+            self.Cooldown()
         if self._Player._HP > 0 :
             Thong_Bao_VICTORY(self._Monster._exp, self._Monster._gold)
             self.Give_Item()
         if self._Monster._HP > 0 :
             Thong_Bao_GAME_OVER()
+        self.RS_Skill()
     #=========================================================
+    #RS
+    def Cooldown(self):
+        for Skill in self._Player._skill:
+            Skill.Tick_CD()
+        for Skill in self._Monster._skill:
+            Skill.Tick_CD()
+        for EF in self._Player.Buff:
+            EF.Tick_CD()
+        for EF in self._Monster.Buff:
+            EF.Tick_CD()
+    def RS_Skill(self):
+        for Skill in self._Player._skill:
+            Skill.Reset()
 
 
     # action =================================================
@@ -52,15 +70,24 @@ class Battle:
             match chon:
                 case 1:
                     self.Attack(self._Player, self._Monster)
+                    self.EF_ON_HIT(self._Player, self._Monster, "weapon")
                     break
                 case 2:
-                    self._Player._DF_temp *= 2
+                    self._Player._DF_temp *= 1.5
                 case 3:
-                    if self._Player._EF["silence"]:
+                    if self._Player._EF["Silence"]:
                         print("🤐 Bạn đang bị Silence!")
                         continue
-                    # cho cap nhap them
-                    #self.Skill(self._Player, self._Monster)
+                    skill = Menu_skill_trong_da_learn(self._Player)
+
+                    if skill is None:
+                        return
+
+                    if not skill.Can_Use():
+                        print("❌ Skill đang hồi chiêu!")
+                        return
+
+                    skill.Apply(self._Player, self._Monster)
                     break
                 case 4:
                     self.Item(self._Player)
@@ -134,6 +161,14 @@ class Battle:
             Monster.HP_DOWN(damage)
 
             print(f"⚔ Gây thêm {damage} sát thương!")
+
+    def EF_ON_HIT(self, Player, Monster, type):
+        if type == "weapon":
+            for EF in Player._weapon._on_hit:
+                if random.randint(1, 100) <= EF._chance:
+                    Monster.Buff.append(copy.deepcopy(EF))
+        else:
+            pass
     def Item(self, Player):
         pass
     def Run(self,Player):
@@ -143,7 +178,14 @@ class Battle:
 
 
     # Ready battle ===========================================
+    def run_passive(self):
+        self.apply_passive(self._Monster)
+        self.apply_passive(self._Player)
+    def apply_passive(self, PlayerApply):
+        for EF in PlayerApply._weapon._passive:
+            EF.apply(PlayerApply) 
     def start_turn(self):
+        #======================================
         self.Run_effect("Begin")
 
     def end_turn(self):
@@ -179,13 +221,17 @@ class Battle:
                     "Double_attack": False
                     }
         RES_PLayer(self._Player); RES_PLayer(self._Monster)
-    def Run_effect(self,phase):
+    def Run_effect(self,phase):     
         for E in self._Player.Buff:
             if E._phase == phase:
                 E.apply(self._Player)
+            if E._duration == 0:
+                self._Player.Buff.remove(E)
         for E in self._Monster.Buff:
             if E._phase == phase:
                 E.apply(self._Monster)
+                if E._duration == 0:
+                    self._Monster.Buff.remove(E)
     #=======================================================
 
     #END Battle

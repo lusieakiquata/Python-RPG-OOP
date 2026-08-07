@@ -1,5 +1,6 @@
 from .character import character
 from weapon.weapon import weapon
+from Skill.All_Skill import*
 class Player(character):
     def __init__(self, Name, hp, MaxHP, attack, defense, speed, crit ):
         super().__init__(Name, hp, MaxHP, attack, defense, speed, crit )
@@ -7,7 +8,6 @@ class Player(character):
         self._exp = 0
         self._level = 1
         self._gold = 1000
-        self._skill = []
         self._weapon = weapon("0000","tay dam", 0 , 0 ,0, 0 , 0 , 1)
     def gain_exp(self, EXP):
         self._exp += EXP
@@ -25,6 +25,12 @@ class Player(character):
         self._AT += 10
         self._DF += 5
         self._SPD += 7
+        tree = SKILL_TREE[self._Role]
+        if self._level in tree:
+            for id in tree[self._level]:
+                self.learn_skill(
+                    ALL_SKILLS[id]
+                )
     def remove_weapon(self,weaponold):
         self._MaxHP -= weaponold._hp_bonus
         self._AT -= weaponold._attack_bonus
@@ -32,6 +38,8 @@ class Player(character):
         self._SPD -= weaponold._speed_bonus
         self._crit -= weaponold._crit_bonus
         self.inventory.append(weaponold)
+        for Skill in weaponold._Skill:
+            self.remove_skill(ALL_SKILLS[Skill])
         self._weapon = weapon("1111", "None", 0 , 0 ,0, 0, 0, 0)
 
     def equip_weapon(self,weapon):
@@ -42,9 +50,15 @@ class Player(character):
         self._SPD += weapon._speed_bonus
         self._crit += weapon._crit_bonus
         self._weapon = weapon
+        for Skill in weapon._Skill:
+            self.learn_skill(ALL_SKILLS[Skill])
     
     def learn_skill(self, skill):
-        self._skill.append(skill)
+        if skill not in self._skill:
+            self._skill.append(skill)
+    def remove_skill(self, skill):
+        if skill in self._skill:
+            self._skill.remove(skill)
     def show_skill(self):
         pass
     def show_info(self):

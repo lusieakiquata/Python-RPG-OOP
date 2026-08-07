@@ -7,14 +7,13 @@ class character:
         self._DF = defense
         self._SPD = speed
         self._crit = crit
-        
+        self._skill = []
         self._crit_temp = None
         self._AT_temp = None
         self._DF_temp = None
         self._SPD_temp = None
         self.Buff = []
-        self.Skill= []
-
+        self.Attack_EF = []
         self._EF = {
         "Freeze": False,
         "Stun": False,
@@ -33,3 +32,5 @@ class character:
         return max(dame - self._DF , 0 )
     def HP_UP(self, heal):
         self._HP = min(self._HP + heal, self._MaxHP)
+    def Learn_Skill(self, Skill):
+        self.Skill.append(Skill)

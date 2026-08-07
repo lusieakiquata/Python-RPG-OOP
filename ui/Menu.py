@@ -168,7 +168,17 @@ def Menu_show_satus(Player):
             print(f"   [{i}] {skill._Name}")
 
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+def show_effect(character):
 
+    if not character.Buff:
+        return "None"
+
+    s = ""
+
+    for effect in character.Buff:
+        s += f"{effect._icon}[{effect._duration}] "
+
+    return s
 
 def Menu_normal_battle(Player, Monster):
 
@@ -179,11 +189,13 @@ def Menu_normal_battle(Player, Monster):
 
     print(f"🧙 {Player._Name}")
     print(f"❤️ HP : {int(Player._HP)}/{Player._MaxHP}")
+    print(f"✨ EF : {show_effect(Player)}")
 
     print()
 
     print(f"👹 {Monster._Name}")
     print(f"❤️ HP : {int(Monster._HP)}/{Monster._MaxHP}")
+    print(f"✨ EF : {show_effect(Monster)}")
 
     print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 
@@ -259,3 +271,43 @@ def Menu_Load_game():
         else:
             print(f"[{i}] Slot {i}   ❌ Trống")
     return int(input("👉 Chọn: "))
+def Menu_skill_trong_da_learn(player):
+
+    print("═══════════════════════════════════════")
+    print("              📖 KỸ NĂNG")
+    print("═══════════════════════════════════════\n")
+
+    if not player._skill:
+        print("❌ Bạn chưa học kỹ năng nào.")
+        input("\nNhấn Enter để quay lại...")
+        return None
+
+    for i, skill in enumerate(player._skill, start=1):
+
+        print(f"[{i}] {skill._Icon} {skill._Name}")
+        print(f"    {skill._Description}")
+
+        if skill.Can_Use():
+            print(f"    ⏳ Cooldown : ✅ Sẵn sàng")
+        else:
+            print(f"    ⏳ Cooldown : {skill._CurrentCD}/{skill._Cooldown}")
+
+        print()
+
+    print("[0] Quay lại")
+    print("═══════════════════════════════════════")
+
+    while True:
+        try:
+            chon = int(input("\n👉 Chọn kỹ năng: "))
+
+            if chon == 0:
+                return None
+
+            if 1 <= chon <= len(player._skill):
+                return player._skill[chon - 1]
+
+            print("❌ Lựa chọn không hợp lệ!")
+
+        except ValueError:
+            print("❌ Vui lòng nhập số!")

@@ -11,6 +11,7 @@ class Archer(Player):
             speed = 20,
             crit = 30
         )
+        self._Role = "Archer"
         self.inventory = [weapon("2222","Hunter Bow 🏹", 10, 15, 5, 10, 0, 1)]
     def show_info(self):
         print(f"🏹  {self._Name} 🏹")
@@ -28,6 +29,7 @@ class Mage(Player):
             speed = 15,
             crit = 15
         )
+        self._Role ="Mage"
         self.inventory = [weapon("3333","Apprentice Staff 🪄", 15, 12, 5, 5, 0, 1)]
     def show_info(self):
             print(f"🪄  {self._Name} 🪄")
@@ -45,6 +47,7 @@ class Knight(Player):
             speed = 10,
             crit = 10
         )
+        self._Role = "Knight"
         self.inventory = [weapon("4444","Iron Sword 🗡️", 0, 15, 5, 0, 0, 1)]
     def show_info(self):
             print(f"🗡️  {self._Name} 🗡️")

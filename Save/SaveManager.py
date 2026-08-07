@@ -4,6 +4,7 @@ import os
 from data.data_weapon.data_vukhi import WEAPON_DICT
 from character.character import *
 from weapon.weapon import weapon 
+from Skill.All_Skill import ALL_SKILLS
 
 
 class SaveManager:
@@ -39,9 +40,9 @@ class SaveManager:
             ],
 
             "Skills": [
-                skill._Name
-                for skill in Player._skill
-            ]
+                skill._ID
+                    for skill in Player._skill
+            ],
         }
 
         filename = os.path.join(
@@ -103,7 +104,13 @@ class SaveManager:
 
         if weapon_id in WEAPON_DICT:
             Player._weapon = WEAPON_DICT[weapon_id]
-
+        Player._skill = []
+       # print(data["Skills"])
+        for skill_id in data["Skills"]:
+            if skill_id in ALL_SKILLS:
+                Player.learn_skill(ALL_SKILLS[skill_id])
+        for Skill in Player._weapon._Skill:
+            Player.learn_skill(ALL_SKILLS[Skill])
         print(f"📂 Load Slot {slot} thành công!")
 
         return True

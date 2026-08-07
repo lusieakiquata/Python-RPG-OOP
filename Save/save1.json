@@ -1,17 +1,24 @@
 {
-    "Name": "Cung Thu",
+    "Name": "Kiem si",
     "Level": 1,
     "EXP": 0,
-    "Gold": 1000,
-    "HP": 85,
-    "MaxHP": 85,
-    "AT": 24,
-    "DF": 10,
-    "SPD": 20,
-    "Crit": 30,
-    "Weapon": "0000",
+    "Gold": -3000,
+    "HP": 100,
+    "MaxHP": 100,
+    "AT": 42,
+    "DF": 17,
+    "SPD": 30,
+    "Crit": 25,
+    "Weapon": "0018",
     "Inventory": [
-        "2222"
+        "4444",
+        "0010",
+        "0000",
+        "0032"
     ],
-    "Skills": []
+    "Skills": [
+        "S001",
+        "S010",
+        "S005"
+    ]
 }

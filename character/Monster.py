@@ -1,4 +1,5 @@
 from .character import character
+from weapon.weapon import weapon
 class Goblin(character):
     def __init__(self):
         super().__init__(
@@ -10,6 +11,7 @@ class Goblin(character):
             40,
             10
         )
+        self._weapon = weapon("0000","tay dam", 0 , 0 ,0, 0 , 0 , 1)
         self._exp = 30
         self._gold = 100
     def show_info(self):
@@ -28,6 +30,7 @@ class Wolf(character):
             60,
             15
         )
+        self._weapon = weapon("0000","tay dam", 0 , 0 ,0, 0 , 0 , 1)
         self._exp = 35
         self._gold = 70
     def show_info(self):
@@ -46,6 +49,7 @@ class Skeleton(character):
             35,
             20
         )
+        self._weapon = weapon("0000","tay dam", 0 , 0 ,0, 0 , 0 , 1)
         self._exp = 40
         self._gold = 80
     def show_info(self):

@@ -1,0 +1,19 @@
+{
+    "Name": "Kiem si",
+    "Level": 1,
+    "EXP": 0,
+    "Gold": 0,
+    "HP": 1000,
+    "MaxHP": 1000,
+    "AT": 37,
+    "DF": 20,
+    "SPD": 10,
+    "Crit": 10,
+    "Weapon": "4444",
+    "Inventory": [
+        "0000",
+        "0038"
+    ],
+    "Skills": [],
+    "Item": {}
+}

@@ -45,8 +45,8 @@ class Game:
                 case 3:
                     self.gacha(Player)
                 case 4:
-                    print("cho cap nhap them")
-                    #self.shop(Player)
+                    self.Player._HP = self.Player._HP + int(self.Player._MaxHP *(1/2))
+                    print("Da hoi 50% mau toi da")
                 case 5:
                     self.show_inventory(Player)
                 case 6:

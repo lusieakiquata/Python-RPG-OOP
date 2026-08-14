@@ -1,6 +1,6 @@
 import json
 import os
-
+import sys
 from data.data_weapon.data_vukhi import WEAPON_DICT
 from character.character import *
 from weapon.weapon import weapon 
@@ -9,8 +9,16 @@ from Skill.All_Skill import ALL_SKILLS
 
 class SaveManager:
 
-    SAVE_PATH = os.path.dirname(os.path.abspath(__file__))
-
+    if getattr(sys, "frozen", False):
+        SAVE_PATH = os.path.join(
+        os.path.dirname(sys.executable),
+        "Saves"
+    )
+    else:
+        SAVE_PATH = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "Saves"
+    )
     @staticmethod
     def save(Player, slot = 1):
 

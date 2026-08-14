@@ -39,7 +39,7 @@ def HD_Game():
     print("║ [1] ⚔️  Đánh quái                             ║")
     print("║ [2] 👹 Đánh Boss                             ║")
     print("║ [3] 🎲 Gacha                                 ║")
-    print("║ [4] 🛒 Cửa hàng                              ║")
+    print("║ [4] ❤️ Nghi ngoi                               ║")
     print("║ [5] 🗡️ Vũ khí                                 ║")
     print("║ [6] 🎒 Túi đồ                                ║")
     print("║ [7] ✨ Kỹ năng                               ║")

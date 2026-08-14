@@ -14,6 +14,7 @@ class character:
         self._SPD_temp = None
         self.Buff = []
         self.Attack_EF = []
+        self.Item = {}
         self._EF = {
         "Freeze": False,
         "Stun": False,

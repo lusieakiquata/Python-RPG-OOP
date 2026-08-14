@@ -1,7 +1,7 @@
 from character.Roles import *
 from Gacha import *
 from Save.SaveManager import SaveManager
-
+from Item.data_item import ITEMS_DICT
 def start():
     print("╔══════════════════════════════════════════════╗")
     print("║               🏰 RPG GAME v0.1               ║")
@@ -311,3 +311,85 @@ def Menu_skill_trong_da_learn(player):
 
         except ValueError:
             print("❌ Vui lòng nhập số!")
+def show_Item_Player(Player):
+
+    print()
+    print("╔══════════════════════════════════════════════╗")
+    print("║                  ITEM                        ║")
+    print("╚══════════════════════════════════════════════╝")
+
+    if not Player.Item:
+        print("📦 Item đang trống!")
+        return
+
+    for i, (item_id, quantity) in enumerate(
+        Player.Item.items(),
+        start=1
+    ):
+
+        item = ITEMS_DICT.get(item_id)
+
+        if item is None:
+            continue
+
+        print(
+            f"[{i}] {item._Icon} "
+            f"{item._Name} "
+            f"x{quantity}"
+        )
+    print("[0] quay lai")
+    print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+    Item_List = list(Player.Item.items())
+    choice = int(input("👉 Chọn Item: "))
+
+    if choice < 1 or choice > len(Item_List):
+        print("Khong lua chon")
+        return
+
+    item_id, quantity = Item_List[choice - 1]
+
+    item = ITEMS_DICT[item_id]
+
+    print(f"👉 Đã chọn: {item._Name} x{quantity}")
+
+    return item
+def Menu_give(drops):
+
+    print()
+    print("╔══════════════════════════════════════╗")
+    print("║          🎁 LOOT NHẬN ĐƯỢC           ║")
+    print("╚══════════════════════════════════════╝")
+
+    for item_id, quantity in drops.items():
+
+        item = ITEMS_DICT[item_id]
+
+        print(
+            f"{item._Icon} "
+            f"{item._Name} ×{quantity}"
+        )
+
+    if drops == {}:
+        print("💨 Không rơi vật phẩm nào.")
+def credits():
+
+    print()
+    print("╔══════════════════════════════════════════════╗")
+    print("║                   📜 CREDITS                 ║")
+    print("╠══════════════════════════════════════════════╣")
+    print("║                                              ║")
+    print("║              ⚔️ PYTHON RPG ⚔️                ║")
+    print("║                                              ║")
+    print("║        Developed by : Lút Kì                 ║")
+    print("║        Programming  : Python                 ║")
+    print("║        Architecture : OOP                    ║")
+    print("║                                              ║")
+    print("║        🎨 Design       : Lút Kì              ║")
+    print("║        ⚔️ Game System  : Lút Kì              ║")
+    print("║        🧠 Game Logic   : Lút Kì              ║")
+    print("║                                              ║")
+    print("║              Thanks for playing! ❤️          ║")
+    print("║                                              ║")
+    print("╚══════════════════════════════════════════════╝")
+
+    input("\n👉 Nhấn Enter để quay lại...")

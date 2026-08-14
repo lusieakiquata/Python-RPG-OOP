@@ -4,6 +4,8 @@ from Gacha import*
 from character.Monster import *
 from Battle import Battle
 from Save.SaveManager import *
+from copy import deepcopy
+from character.Data_Monster import *
 class Game:
     ROLES = [Archer(), Mage(), Knight()]
     Player = Archer()
@@ -29,7 +31,7 @@ class Game:
         SaveManager.load(self.Player, chon)
         self.Loop_game(self.Player)
     def thong_tin(self):
-        pass
+        credits()
     def setting(self):
         pass
     def Loop_game(self, Player):
@@ -43,11 +45,12 @@ class Game:
                 case 3:
                     self.gacha(Player)
                 case 4:
-                    self.shop(Player)
+                    print("cho cap nhap them")
+                    #self.shop(Player)
                 case 5:
                     self.show_inventory(Player)
                 case 6:
-                    self.show_weapon(Player)
+                    self.show_Item(Player)
                 case 7:
                     self.show_skill(Player)
                 case 8:
@@ -61,13 +64,40 @@ class Game:
                     print("❌ Lựa chọn không hợp lệ!")
     # hoat dong in game
     def normal_battle(self, Player):
-        MONS = [Goblin(),Wolf(), Skeleton()]
-        MT = random.randint(0, 2)
-        Monster = MONS[MT]
+        if Player._HP <= 0:
+            print("Hay hoi mau di")
+            return
+        MONS = list(MONSTER_DICT.values())
+
+        MT = random.randint(0, len(MONS) - 1)
+
+        Monster = deepcopy(MONS[MT])
         Chien_Dau = Battle(Player, Monster)
         Chien_Dau.run() 
     def boss_battle(self, Player):
-        pass
+        if Player._HP <= 0:
+            print("Hay hoi mau di")
+            return
+
+        print()
+        print("╔══════════════════════════════════════════════╗")
+        print("║              👑 BOSS BATTLE 👑              ║")
+        print("╚══════════════════════════════════════════════╝")   
+
+        Boss = BOSS
+
+        print()
+        print(f"⚠️ {Boss._Name} xuất hiện!")
+        print(f"❤️ HP : {Boss._HP}/{Boss._MaxHP}")
+
+        input("\n👉 Nhấn Enter để bắt đầu...")
+    
+        BattleBoss = Battle(
+            Player,
+            Boss
+        )
+
+        BattleBoss.run()
     def gacha(self, Player):
         while True:
             chon = Menu_gacha(Player)
@@ -91,6 +121,11 @@ class Game:
                 pass
     def show_status(self, Player):
         Menu_show_satus(Player)
+    def show_skill(self, Player):
+        skill = Menu_skill_trong_da_learn(Player)
+    def show_Item(self, Player):
+        chocie = show_Item_Player(Player)
+        Player.use_item(chocie)
     def show_inventory(self, Player):
         while True:
             chon = Menu_inventory(Player)

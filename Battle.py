@@ -3,6 +3,7 @@ from character.Roles import *
 from weapon.weapon import *
 from ui.Menu import *
 from Gacha import*
+from character.Drop import generate_drop
 import copy
 
 class Battle:
@@ -21,8 +22,12 @@ class Battle:
         if self._Player._HP > 0 :
             Thong_Bao_VICTORY(self._Monster._exp, self._Monster._gold)
             self.Give_Item()
+            drops = generate_drop(self._Monster)
+            Menu_give(drops)
+            self._Player.Item.update(drops)
         if self._Monster._HP > 0 :
             Thong_Bao_GAME_OVER()
+        
         self.RS_Skill()
     #=========================================================
     #RS
@@ -37,6 +42,8 @@ class Battle:
             EF.Tick_CD()
     def RS_Skill(self):
         for Skill in self._Player._skill:
+            Skill.Reset()
+        for Skill in self._Monster._skill:
             Skill.Reset()
 
 
@@ -90,16 +97,64 @@ class Battle:
                     skill.Apply(self._Player, self._Monster)
                     break
                 case 4:
-                    self.Item(self._Player)
-                    break
+                    if (self.Item(self._Player) != True):
+                        break
                 case 5:
                     self.Run()
                     break
                 case _:
                     print("❌ Lựa chọn không hợp lệ!")
-    def Turn_Monster(self):
-        pass
+        if self._Monster._ID == "B0001":
+            self.Check_Boss_Phase()
+    def Turn_Boss(self):
 
+        Boss = self._Monster
+        Player = self._Player
+
+        skills = [
+            skill for skill in Boss.Skill
+            if skill.Can_Use()
+        ]
+
+    # Phase 2
+        if Boss._EF.get("Phase2", False):
+
+            if skills:
+                skill = random.choice(skills)
+
+                skill.Apply(Boss, Player)
+                return
+
+    # Phase 1
+        if skills and random.randint(1, 100) <= 50:
+
+            skill = random.choice(skills)
+
+            skill.Apply(Boss, Player)
+        else:
+
+            self.Attack(
+                Boss,
+                Player
+            )
+    def Turn_Monster(self):
+        if self.Can_Action(self._Monster) == False: 
+            return
+        available_skills = [
+        skill for skill in self._Monster.Skill
+        if skill.Can_Use()
+        ]
+    # Có skill thì 40% dùng skill
+        if available_skills and random.randint(1, 100) <= 40:
+            skill = random.choice(available_skills)
+            print(  
+                f"✨ {self._Monster._Name} sử dụng "
+                f"{skill._Icon} {skill._Name}!"
+            )
+            skill.Apply(self._Monster, self._Player)
+        else:
+
+            self.Attack(self._Monster, self._Player)
 
 
     def Attack(self, Player, Monster):
@@ -170,10 +225,31 @@ class Battle:
         else:
             pass
     def Item(self, Player):
-        pass
+        choice_item = show_Item_Player(Player)
+        if choice_item == None:
+            return True
+        Player.use_item(choice_item)
+
     def Run(self,Player):
         pass
+    def Check_Boss_Phase(self):
 
+        Boss = self._Monster
+
+        hp_percent = Boss._HP / Boss._MaxHP
+
+        if hp_percent <= 0.5 and not Boss._EF.get("Phase2", False):
+
+            Boss._EF["Phase2"] = True
+
+            print()
+            print("🔥🔥🔥 BOSS ENTER PHASE 2! 🔥🔥🔥")
+
+            Boss._AT_temp *= 1.25
+            Boss._SPD_temp *= 1.15
+
+            print("⚔️ ATK của Boss tăng!")
+            print("⚡ SPD của Boss tăng!")
     #=========================================================
 
 
@@ -193,13 +269,17 @@ class Battle:
 
     def reset(self):
         self.RS_Battel()
-
+    def MorB(self):
+        if self._Monster._ID == "B0001":
+            self.Turn_Boss()
+        else:
+            self.Turn_Monster()
     def action(self):
         if self._Player._SPD >= self._Player._SPD :
             self.Turn_Player()
-            self.Turn_Monster()
+            self.MorB()
         else:
-            self.Turn_Monster()
+            self.MorB()
             self.Turn_Player()
 
     def RS_Battel(self):

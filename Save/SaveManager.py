@@ -38,11 +38,11 @@ class SaveManager:
                 item._ID
                 for item in Player.inventory
             ],
-
             "Skills": [
                 skill._ID
                     for skill in Player._skill
             ],
+            "Item" : Player.Item
         }
 
         filename = os.path.join(
@@ -99,7 +99,7 @@ class SaveManager:
                 )
 
         Player._weapon = None
-
+        Player.Item = data["Item"]
         weapon_id = data["Weapon"]
 
         if weapon_id in WEAPON_DICT:

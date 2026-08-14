@@ -2,7 +2,7 @@
     "Name": "Kiem si",
     "Level": 1,
     "EXP": 0,
-    "Gold": 500,
+    "Gold": 1000,
     "HP": 100,
     "MaxHP": 100,
     "AT": 22,
@@ -11,7 +11,11 @@
     "Crit": 10,
     "Weapon": "0000",
     "Inventory": [
-        "0026"
+        "4444"
     ],
-    "Skills": []
+    "Skills": [],
+    "Item": {
+        "IT0701" : 9,
+        "IT0702" :3
+    }
 }

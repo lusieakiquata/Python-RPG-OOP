@@ -1,6 +1,7 @@
 from .character import character
 from weapon.weapon import weapon
 from Skill.All_Skill import*
+from Item.data_item import ITEMS_DICT
 class Player(character):
     def __init__(self, Name, hp, MaxHP, attack, defense, speed, crit ):
         super().__init__(Name, hp, MaxHP, attack, defense, speed, crit )
@@ -52,7 +53,44 @@ class Player(character):
         self._weapon = weapon
         for Skill in weapon._Skill:
             self.learn_skill(ALL_SKILLS[Skill])
-    
+
+    def add_Item(self, Item, conwt = 1):
+        if Item in self.Item:
+            self.Item[Item] += conwt
+        else:
+            self.Item[Item] = 1
+    def use_item(self, item_id):
+        if item_id not in self.Item:
+            print("❌ Bạn không có Item này!")
+            return False
+        item = ITEMS_DICT.get(item_id)
+        if item is None:
+            print("❌ Item không tồn tại!")
+            return False
+
+        # Thử sử dụng Item
+        success = item.use(self)
+
+        # Item không dùng được
+        if not success:
+            return False
+
+        # Trừ số lượng
+        self.Item[item_id] -= 1
+
+        # Hết Item → xoá khỏi Inventory
+        if self.Item[item_id] <= 0:
+            del self.Item[item_id]
+
+        print(f"✅ Đã sử dụng {item._Name}")
+
+        return True
+    def remove_effect(self, effect_name):
+        for effect in self.Buff:
+            if effect._Name == effect_name:
+                self.Buff.remove(effect)
+                print(f"✨ Đã loại bỏ {effect._Name}!")
+                return True
     def learn_skill(self, skill):
         if skill not in self._skill:
             self._skill.append(skill)
